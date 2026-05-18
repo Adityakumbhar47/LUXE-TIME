@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXETIME | Premium Watches</title>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #141414;
+            --surface2: #1a1a1a;
+            --gold: #c8a45c;
+            --gold-light: #d4b86f;
+            --gold-dark: #a07830;
+            --text: #e8e6e1;
+            --text-secondary: #a09b90;
+            --text-muted: #6b6560;
+            --border: #2a2722;
+            --accent: #c8a45c;
+            --danger: #c0392b;
+            --success: #2e7d32;
+            --shadow-lg: 0 25px 60px rgba(0, 0, 0, 0.6);
+            --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.4);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --radius-sm: 6px;
+            --transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-dark);
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            background: #000;
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            padding: 8px 0;
+            text-align: center;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .top-bar span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* ===== HEADER / NAV ===== */
+        .header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: rgba(20, 20, 20, 0.92);
+            transition: var(--transition);
+        }
+        .header.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .logo .icon {
+            font-size: 2rem;
+        }
+        .logo .accent {
+            color: var(--gold);
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        .search-wrapper {
+            flex: 1;
+            min-width: 250px;
+            max-width: 600px;
+            position: relative;
+        }
+        .search-input {
+            width: 100%;
+            padding: 13px 50px 13px 20px;
+            background: var(--surface2);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            color: var(--text);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            outline: none;
+        }
+        .search-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(200, 164, 92, 0.1);
+            background: #1f1f1f;
+        }
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+        .search-btn {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gold);
+            border: none;
+            color: #000;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        .search-btn:hover {
+            background: #d4b86f;
+            box-shadow: 0 4px 20px rgba(200, 164, 92, 0.4);
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            white-space: nowrap;
+        }
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            color: #fff;
+            background: var(--surface2);
+        }
+        .cart-btn {
+            position: relative;
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 8px 14px;
+            border-radius: 50px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: #fff;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cart-btn:hover {
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(200, 164, 92, 0.25);
+        }
+        .cart-count {
+            background: var(--gold);
+            color: #000;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 20px;
+            min-width: 22px;
+            text-align: center;
+        }
+
+        /* ===== SUB NAV ===== */
+        .sub-nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        .sub-nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 6px;
+            padding: 8px 0;
+        }
+        .sub-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            transition: var(--transition);
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        .sub-nav a:hover,
+        .sub-nav a.active {
+            background: var(--surface2);
+            color: #fff;
+        }
+        .sub-nav a.active {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 30%, #0d0d0d 60%, #111 100%);
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+        .hero-bg-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.03;
+            background: radial-gradient(circle at 30% 50%, #c8a45c 0%, transparent 60%),
+                radial-gradient(circle at 70% 30%, #fff 0%, transparent 40%);
+            pointer-events: none;
+        }
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(200, 164, 92, 0.15);
+            color: var(--gold);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(200, 164, 92, 0.3);
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+        .hero h1 .gold {
+            color: var(--gold);
+        }
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 480px;
+            margin-bottom: 28px;
+            line-height: 1.7;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.3px;
+            border: none;
+            font-family: inherit;
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 8px 30px rgba(200, 164, 92, 0.3);
+        }
+        .btn-primary:hover {
+            background: #d4b86f;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 40px rgba(200, 164, 92, 0.45);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: #fff;
+        }
+        .btn-outline:hover {
+            border-color: #fff;
+            background: rgba(255, 255, 255, 0.04);
+        }
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-image img {
+            max-width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.6));
+            animation: float 5s ease-in-out infinite;
+            border-radius: 10px;
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #fff;
+        }
+        .section-title .gold {
+            color: var(--gold);
+        }
+        .filter-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .filter-select {
+            padding: 10px 16px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: var(--text);
+            font-size: 0.85rem;
+            cursor: pointer;
+            outline: none;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .filter-select:focus {
+            border-color: var(--gold);
+        }
+        .sort-btn {
+            padding: 10px 16px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: var(--text);
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        .sort-btn:hover,
+        .sort-btn.active {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(200, 164, 92, 0.08);
+        }
+
+        /* ===== PRODUCT GRID ===== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 24px;
+        }
+        .product-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: #3a3530;
+        }
+        .product-card .badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--gold);
+            color: #000;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            z-index: 2;
+        }
+        .product-card .badge.bestseller {
+            background: #e74c3c;
+            color: #fff;
+        }
+        .product-card .badge.new {
+            background: #2ecc71;
+            color: #000;
+        }
+        .product-image-wrap {
+            position: relative;
+            overflow: hidden;
+            background: #0d0d0d;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .product-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border-radius: 4px;
+        }
+        .product-card:hover .product-image-wrap img {
+            transform: scale(1.08);
+        }
+        .quick-actions {
+            position: absolute;
+            bottom: -60px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            transition: var(--transition);
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        }
+        .product-card:hover .quick-actions {
+            bottom: 0;
+        }
+        .quick-action-btn {
+            background: #fff;
+            border: none;
+            color: #000;
+            padding: 10px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: var(--transition);
+            font-family: inherit;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+        .quick-action-btn:hover {
+            background: var(--gold);
+            box-shadow: 0 6px 20px rgba(200, 164, 92, 0.5);
+        }
+        .product-info {
+            padding: 18px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+        .product-brand {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+            font-weight: 600;
+        }
+        .product-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.3;
+        }
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: #f0c040;
+        }
+        .product-rating span {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+        .product-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .product-price-old {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+        .product-price-save {
+            font-size: 0.75rem;
+            color: #2ecc71;
+            font-weight: 600;
+        }
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 13px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: #fff;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            font-family: inherit;
+            letter-spacing: 0.3px;
+            margin-top: auto;
+        }
+        .add-to-cart-btn:hover {
+            background: var(--gold);
+            color: #000;
+            border-color: var(--gold);
+            box-shadow: 0 8px 25px rgba(200, 164, 92, 0.35);
+        }
+
+        /* ===== CART SIDEBAR ===== */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s;
+        }
+        .cart-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -460px;
+            width: 440px;
+            max-width: 90vw;
+            height: 100vh;
+            background: var(--surface);
+            z-index: 2001;
+            transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-lg);
+            border-left: 1px solid var(--border);
+        }
+        .cart-sidebar.open {
+            right: 0;
+        }
+        .cart-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-header h3 {
+            font-size: 1.3rem;
+            color: #fff;
+        }
+        .cart-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 4px 10px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        .cart-close:hover {
+            background: var(--surface2);
+            color: #e74c3c;
+        }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .cart-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+        .cart-item {
+            display: flex;
+            gap: 14px;
+            padding: 14px;
+            background: var(--surface2);
+            border-radius: var(--radius-md);
+            align-items: center;
+            border: 1px solid transparent;
+            transition: var(--transition);
+        }
+        .cart-item:hover {
+            border-color: var(--border);
+        }
+        .cart-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .cart-item-info {
+            flex: 1;
+        }
+        .cart-item-name {
+            font-weight: 600;
+            color: #fff;
+            font-size: 0.9rem;
+        }
+        .cart-item-price {
+            color: var(--gold);
+            font-weight: 600;
+        }
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: #fff;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qty-btn:hover {
+            background: var(--gold);
+            color: #000;
+            border-color: var(--gold);
+        }
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 4px;
+            transition: var(--transition);
+        }
+        .cart-item-remove:hover {
+            color: #c0392b;
+        }
+        .cart-footer {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border);
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+        .cart-total .amount {
+            color: var(--gold);
+        }
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--gold);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: 0.5px;
+            font-family: inherit;
+        }
+        .checkout-btn:hover {
+            background: #d4b86f;
+            box-shadow: 0 10px 30px rgba(200, 164, 92, 0.4);
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #2ecc71;
+            color: #000;
+            padding: 14px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            z-index: 3000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            pointer-events: none;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-md);
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #000;
+            border-top: 1px solid var(--border);
+            padding: 50px 24px 30px;
+            margin-top: 40px;
+        }
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        .footer-col h4 {
+            color: #fff;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+        .footer-col a {
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            padding: 4px 0;
+            transition: var(--transition);
+        }
+        .footer-col a:hover {
+            color: var(--gold);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 24px;
+            margin-top: 30px;
+            border-top: 1px solid #1a1a1a;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero-content {
+                padding: 40px 20px;
+                gap: 30px;
+            }
+            .nav-container {
+                gap: 10px;
+                padding: 10px 14px;
+            }
+            .search-wrapper {
+                order: 3;
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 16px;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .cart-sidebar {
+                width: 100vw;
+                max-width: 100vw;
+                right: -100vw;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .product-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .product-info {
+                padding: 10px 12px 14px;
+            }
+            .product-name {
+                font-size: 0.85rem;
+            }
+            .product-price {
+                font-size: 1.1rem;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        ✦ Free Express Shipping on Orders Over <span>$500</span> &nbsp;|&nbsp; 30-Day Easy Returns &nbsp;|&nbsp; 2-Year Warranty Included ✦
+    </div>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="icon">⌚</span>LUXE<span class="accent">TIME</span>
+            </a>
+            <div class="search-wrapper">
+                <input type="text" class="search-input" placeholder="Search luxury watches..." id="searchInput">
+                <button class="search-btn" aria-label="Search">🔍</button>
+            </div>
+            <div class="nav-actions">
+                <a class="nav-link" href="#">🔖 Wishlist</a>
+                <a class="nav-link" href="#">👤 Account</a>
+                <button class="cart-btn" id="cartToggle" aria-label="Cart">
+                    🛒 <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SUB NAV -->
+    <nav class="sub-nav">
+        <div class="sub-nav-inner">
+            <a href="#" class="active">All Watches</a>
+            <a href="#">Rolex</a>
+            <a href="#">Omega</a>
+            <a href="#">Patek Philippe</a>
+            <a href="#">Audemars Piguet</a>
+            <a href="#">Cartier</a>
+            <a href="#">Tag Heuer</a>
+            <a href="#">Breitling</a>
+            <a href="#">IWC</a>
+            <a href="#">Jaeger-LeCoultre</a>
+            <a href="#">New Arrivals</a>
+            <a href="#">Limited Editions</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="hero-badge">🏆 Curated Collection 2026</span>
+                <h1>Discover the World's<br>Finest <span class="gold">Timepieces</span></h1>
+                <p>Hand-selected premium watches from the most prestigious brands. Each piece tells a story of craftsmanship, heritage, and timeless elegance.</p>
+                <div class="hero-buttons">
+                    <a href="#products" class="btn btn-primary">🛍️ Shop Top 10</a>
+                    <a href="#" class="btn btn-outline">▶ Watch Video</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=600&h=600&fit=crop&auto=format&q=90"
+                alt="Premium Luxury Watch"
+                loading="eager"
+                onerror="this.src='https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&h=600&fit=crop&auto=format&q=90'">
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container" id="products">
+        <div class="section-header">
+            <h2 class="section-title">🏅 Top <span class="gold">10</span> Premium Watches</h2>
+            <div class="filter-row">
+                <span style="color:var(--text-muted);font-size:0.85rem;">Sort by:</span>
+                <button class="sort-btn active" data-sort="default">Featured</button>
+                <button class="sort-btn" data-sort="price-asc">Price: Low to High</button>
+                <button class="sort-btn" data-sort="price-desc">Price: High to Low</button>
+                <button class="sort-btn" data-sort="rating">Top Rated</button>
+                <select class="filter-select" id="brandFilter">
+                    <option value="all">All Brands</option>
+                    <option value="Rolex">Rolex</option>
+                    <option value="Omega">Omega</option>
+                    <option value="Patek Philippe">Patek Philippe</option>
+                    <option value="Audemars Piguet">Audemars Piguet</option>
+                    <option value="Cartier">Cartier</option>
+                    <option value="Tag Heuer">Tag Heuer</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- PRODUCT GRID -->
+        <div class="product-grid" id="productGrid">
+            <!-- Products injected by JS -->
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>🏢 About LUXETIME</h4>
+                <a href="#">Our Story</a>
+                <a href="#">Authorized Dealers</a>
+                <a href="#">Authenticity Guarantee</a>
+                <a href="#">Press & Media</a>
+            </div>
+            <div class="footer-col">
+                <h4>🛠️ Customer Service</h4>
+                <a href="#">Contact Us</a>
+                <a href="#">Shipping Information</a>
+                <a href="#">Returns & Exchanges</a>
+                <a href="#">Warranty & Repairs</a>
+            </div>
+            <div class="footer-col">
+                <h4>📚 Resources</h4>
+                <a href="#">Watch Guide</a>
+                <a href="#">Size Guide</a>
+                <a href="#">Care Instructions</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="footer-col">
+                <h4>💎 Top Brands</h4>
+                <a href="#">Rolex</a>
+                <a href="#">Omega</a>
+                <a href="#">Patek Philippe</a>
+                <a href="#">Audemars Piguet</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 LUXETIME. All rights reserved. | This is a demonstration website. | Images from Unsplash.
+        </div>
+    </footer>
+
+    <!-- CART OVERLAY -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- CART SIDEBAR -->
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Your Cart</h3>
+            <button class="cart-close" id="cartClose">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">Your cart is empty.<br>Discover our premium collection! ✨</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="amount" id="cartTotal">$0</span>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout →</button>
+        </div>
+    </aside>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">✅ Added to cart!</div>
+
+    <script>
+        // ===== PRODUCT DATA =====
+        const products = [{
+            id: 1,
+            brand: 'Rolex',
+            name: 'Rolex Submariner Date "Hulk"',
+            price: 18950,
+            oldPrice: 21500,
+            rating: 4.9,
+            reviews: 342,
+            badge: 'bestseller',
+            badgeText: '🔥 Bestseller',
+            image: 'https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=500&h=500&fit=crop&auto=format&q=90',
+            description: 'The iconic green Submariner with date function. A collector\'s dream with its distinctive sunburst dial and Oystersteel construction.',
+            category: 'Rolex'
+        }, {
+            id: 2,
+            brand: 'Omega',
+            name: 'Omega Speedmaster Moonwatch Professional',
+            price: 7200,
+            oldPrice: 8200,
+            rating: 4.8,
+            reviews: 518,
+            badge: 'bestseller',
+            badgeText: '🔥 Bestseller',
+            image: 'Omega.jpg',
+            description: 'The legendary chronograph worn on the moon. Manual-winding movement with hesalite crystal, staying true to the original.',
+            category: 'Omega'
+        }, {
+            id: 3,
+            brand: 'Patek Philippe',
+            name: 'Patek Philippe Nautilus 5711',
+            price: 95000,
+            oldPrice: 110000,
+            rating: 5.0,
+            reviews: 127,
+            badge: 'new',
+            badgeText: '🌟 Rare Find',
+            image: 'Patek.jpg',
+            description: 'The most sought-after luxury sports watch. Stunning blue dial with horizontal embossing, crafted in stainless steel.',
+            category: 'Patek Philippe'
+        }, {
+            id: 4,
+            brand: 'Audemars Piguet',
+            name: 'Audemars Piguet Royal Oak Offshore',
+            price: 42000,
+            oldPrice: 48500,
+            rating: 4.7,
+            reviews: 203,
+            badge: '',
+            badgeText: '',
+            image: 'https://images.unsplash.com/photo-1612817159949-195b6e8d3e9c?w=500&h=500&fit=crop&auto=format&q=90',
+            description: 'Bold and masculine, the Royal Oak Offshore features the iconic octagonal bezel with exposed screws and "Méga Tapisserie" dial.',
+            category: 'Audemars Piguet'
+        }, {
+            id: 5,
+            brand: 'Cartier',
+            name: 'Cartier Santos de Cartier',
+            price: 8600,
+            oldPrice: 9500,
+            rating: 4.6,
+            reviews: 289,
+            badge: '',
+            badgeText: '',
+            image: 'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=500&h=500&fit=crop&auto=format&q=90',
+            description: 'The iconic square case design created for aviator Alberto Santos-Dumont. Features Cartier\'s QuickSwitch strap system.',
+            category: 'Cartier'
+        }, {
+            id: 6,
+            brand: 'Rolex',
+            name: 'Rolex Daytona "Panda"',
+            price: 32500,
+            oldPrice: 38000,
+            rating: 4.95,
+            reviews: 456,
+            badge: 'bestseller',
+            badgeText: '🔥 Bestseller',
+            image: 'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=500&h=500&fit=crop&auto=format&q=90',
+            description: 'The legendary Cosmograph Daytona with white "Panda" dial. A motorsport icon with tachymetric bezel and chronograph functions.',
+            category: 'Rolex'
+        }, {
+            id: 7,
+            brand: 'Tag Heuer',
+            name: 'Tag Heuer Monaco Gulf Edition',
+            price: 7200,
+            oldPrice: 8500,
+            rating: 4.5,
+            reviews: 178,
+            badge: 'new',
+            badgeText: '🌟 Limited',
+            image: 'Tag.jpg',
+            description: 'Limited edition celebrating the Gulf racing heritage. Bold square case with striking blue and orange accents.',
+            category: 'Tag Heuer'
+        }, {
+            id: 8,
+            brand: 'Omega',
+            name: 'Omega Seamaster Diver 300M',
+            price: 5900,
+            oldPrice: 6800,
+            rating: 4.7,
+            reviews: 623,
+            badge: '',
+            badgeText: '',
+            image: 'Omega.jpg',
+            description: 'James Bond\'s choice. Ceramic bezel, helium escape valve, and wave-patterned dial make this a true diver\'s companion.',
+            category: 'Omega'
+        }, {
+            id: 9,
+            brand: 'Breitling',
+            name: 'Breitling Navitimer B01',
+            price: 9800,
+            oldPrice: 11200,
+            rating: 4.6,
+            reviews: 195,
+            badge: '',
+            badgeText: '',
+            image: 'Breitling.jpg',
+            description: 'The ultimate pilot\'s chronograph with circular slide rule bezel. In-house B01 movement with 70-hour power reserve.',
+            category: 'Breitling'
+        }, {
+            id: 10,
+            brand: 'Jaeger-LeCoultre',
+            name: 'Jaeger-LeCoultre Reverso Classic',
+            price: 11500,
+            oldPrice: 13000,
+            rating: 4.8,
+            reviews: 156,
+            badge: 'new',
+            badgeText: '🌟 Iconic',
+            image: 'Jaeger-LeCoultre.jpg',
+            description: 'The Art Deco icon with a unique reversible case. Originally designed for polo players, now a symbol of timeless sophistication.',
+            category: 'Jaeger-LeCoultre'
+        }];
+
+        // ===== STATE =====
+        let cart = [];
+        let currentSort = 'default';
+        let currentBrand = 'all';
+        let searchQuery = '';
+
+        // ===== DOM ELEMENTS =====
+        const productGrid = document.getElementById('productGrid');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const cartToggle = document.getElementById('cartToggle');
+        const cartClose = document.getElementById('cartClose');
+        const cartItems = document.getElementById('cartItems');
+        const cartCount = document.getElementById('cartCount');
+        const cartTotal = document.getElementById('cartTotal');
+        const toast = document.getElementById('toast');
+        const searchInput = document.getElementById('searchInput');
+        const brandFilter = document.getElementById('brandFilter');
+        const sortBtns = document.querySelectorAll('.sort-btn');
+
+        // ===== RENDER PRODUCTS =====
+        function getFilteredProducts() {
+            let filtered = [...products];
+
+            // Brand filter
+            if (currentBrand !== 'all') {
+                filtered = filtered.filter(p => p.category === currentBrand);
+            }
+
+            // Search filter
+            if (searchQuery.trim()) {
+                const q = searchQuery.toLowerCase().trim();
+                filtered = filtered.filter(p =>
+                    p.name.toLowerCase().includes(q) ||
+                    p.brand.toLowerCase().includes(q) ||
+                    p.category.toLowerCase().includes(q)
+                );
+            }
+
+            // Sort
+            switch (currentSort) {
+                case 'price-asc':
+                    filtered.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-desc':
+                    filtered.sort((a, b) => b.price - a.price);
+                    break;
+                case 'rating':
+                    filtered.sort((a, b) => b.rating - a.rating);
+                    break;
+                default:
+                    // default = featured (by id)
+                    filtered.sort((a, b) => a.id - b.id);
+            }
+
+            return filtered;
+        }
+
+        function renderProducts() {
+            const filtered = getFilteredProducts();
+            if (filtered.length === 0) {
+                productGrid.innerHTML = `
+                        <div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-muted);">
+                            <p style="font-size:1.3rem;">🔍 No watches found</p>
+                            <p style="font-size:0.9rem;">Try adjusting your search or filter criteria.</p>
+                        </div>`;
+                return;
+            }
+            productGrid.innerHTML = filtered.map(p => {
+                const badgeHTML = p.badgeText ?
+                    `<span class="badge ${p.badge}">${p.badgeText}</span>` : '';
+                const oldPriceHTML = p.oldPrice ?
+                    `<span class="product-price-old">$${p.oldPrice.toLocaleString()}</span>` : '';
+                const saveAmount = p.oldPrice ? p.oldPrice - p.price : 0;
+                const saveHTML = saveAmount > 0 ?
+                    `<span class="product-price-save">Save $${saveAmount.toLocaleString()}</span>` : '';
+                const stars = '★'.repeat(Math.floor(p.rating)) + (p.rating % 1 >= 0.5 ? '½' : '');
+                return `
+                        <div class="product-card" data-id="${p.id}">
+                            ${badgeHTML}
+                            <div class="product-image-wrap">
+                                <img src="${p.image}" 
+                                     alt="${p.name}" 
+                                     loading="lazy"
+                                     onerror="this.src='https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500&h=500&fit=crop&auto=format&q=90'">
+                                <div class="quick-actions">
+                                    <button class="quick-action-btn" onclick="addToCart(${p.id}); event.stopPropagation();">🛒 Add to Cart</button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <span class="product-brand">${p.brand}</span>
+                                <span class="product-name">${p.name}</span>
+                                <div class="product-rating">
+                                    <span>${stars}</span> ${p.rating} <span>(${p.reviews} reviews)</span>
+                                </div>
+                                <div class="product-price-row">
+                                    <span class="product-price">$${p.price.toLocaleString()}</span>
+                                    ${oldPriceHTML}
+                                    ${saveHTML}
+                                </div>
+                                <button class="add-to-cart-btn" onclick="addToCart(${p.id}); event.stopPropagation();">
+                                    🛒 Add to Cart
+                                </button>
+                            </div>
+                        </div>`;
+            }).join('');
+        }
+
+        // ===== CART FUNCTIONS =====
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCart();
+            showToast('✅ Added to cart!');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        function updateQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                removeFromCart(productId);
+                return;
+            }
+            updateCart();
+        }
+
+        function updateCart() {
+            // Update cart count
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            cartCount.textContent = totalItems;
+
+            // Update cart sidebar
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="cart-empty">Your cart is empty.<br>Discover our premium collection! ✨</div>';
+                cartTotal.textContent = '$0';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                        <div class="cart-item">
+                            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=100&h=100&fit=crop&auto=format&q=90'">
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">${item.brand} - ${item.name}</div>
+                                <div class="cart-item-price">$${(item.price * item.qty).toLocaleString()}</div>
+                                <div class="cart-item-qty">
+                                    <button class="qty-btn" onclick="updateQty(${item.id}, -1)">−</button>
+                                    <span>${item.qty}</span>
+                                    <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+                                </div>
+                            </div>
+                            <button class="cart-item-remove" onclick="removeFromCart(${item.id})" title="Remove">🗑️</button>
+                        </div>
+                    `).join('');
+                const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+                cartTotal.textContent = '$' + total.toLocaleString();
+            }
+        }
+
+        function openCart() {
+            cartSidebar.classList.add('open');
+            cartOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            cartSidebar.classList.remove('open');
+            cartOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // ===== TOAST =====
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2200);
+        }
+
+        // ===== EVENT LISTENERS =====
+        cartToggle.addEventListener('click', openCart);
+        cartClose.addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        // Search
+        searchInput.addEventListener('input', () => {
+            searchQuery = searchInput.value;
+            renderProducts();
+        });
+
+        // Brand filter
+        brandFilter.addEventListener('change', () => {
+            currentBrand = brandFilter.value;
+            renderProducts();
+        });
+
+        // Sort buttons
+        sortBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                sortBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentSort = btn.dataset.sort;
+                renderProducts();
+            });
+        });
+
+        // Sub-nav clicks
+        document.querySelectorAll('.sub-nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('.sub-nav a').forEach(l => l.classList.remove(
+                    'active'));
+                link.classList.add('active');
+                const brandText = link.textContent.trim();
+                if (brandText === 'All Watches') {
+                    currentBrand = 'all';
+                    brandFilter.value = 'all';
+                } else if (products.some(p => p.category === brandText || p.brand ===
+                        brandText)) {
+                    currentBrand = brandText;
+                    brandFilter.value = brandText;
+                }
+                searchQuery = '';
+                searchInput.value = '';
+                renderProducts();
+                document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Keyboard shortcut to close cart
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && cartSidebar.classList.contains('open')) {
+                closeCart();
+            }
+        });
+
+        // ===== INIT =====
+        function init() {
+            renderProducts();
+            updateCart();
+        }
+        init();
+
+        console.log('⌚ LUXETIME - Premium Watch Store Ready');
+        console.log('🛒 Features: Cart, Search, Filters, Sort, Top 10 Watches');
+        console.log('💎 All 10 premium watches loaded successfully.');
+    </script>
+</body>
+</html>
